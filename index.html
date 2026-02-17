@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sweet Delights - ร้านขนมหวานพรีเมียม</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Anuphan', sans-serif; background-color: #fafafa; }
+        .cart-animate { animation: bounce 0.5s ease; }
+        @keyframes bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+        .modal-overlay { background: rgba(0,0,0,0.5); backdrop-filter: blur(4px); }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #fb7185; border-radius: 10px; }
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        /* Custom Gradient for vibrant look */
+        .hero-gradient {
+            background: radial-gradient(circle at top right, #fff1f2 0%, #fafafa 100%);
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-rose-100 px-4 py-3">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <a href="#" class="flex items-center space-x-2">
+                <div class="bg-rose-500 p-2 rounded-2xl rotate-3 shadow-lg shadow-rose-200">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 15.546c0 1.569-4.029 2.842-9 2.842s-9-1.273-9-2.842M21 7.454c0 1.569-4.029 2.842-9 2.842s-9-1.273-9-2.842M21 11.5c0 1.569-4.029 2.842-9 2.842s-9-1.273-9-2.842M21 19.5c0 1.569-4.029 2.842-9 2.842s-9-1.273-9-2.842M12 2.25V5.25m0 0l-3-3m3 3l3-3" />
+                    </svg>
+                </div>
+                <span class="text-xl font-bold text-gray-900 tracking-tight">Sweet <span class="text-rose-500">Delights</span></span>
+            </a>
+            
+            <div class="hidden md:flex space-x-8 font-semibold text-gray-600">
+                <a href="#menu" class="hover:text-rose-500 transition-colors">เมนูแนะนำ</a>
+                <a href="#about" class="hover:text-rose-500 transition-colors">เกี่ยวกับเรา</a>
+                <a href="#reviews" class="hover:text-rose-500 transition-colors">รีวิว</a>
+            </div>
+
+            <div class="flex items-center space-x-4">
+                <button onclick="toggleCart()" class="relative p-2.5 bg-rose-50 rounded-2xl hover:bg-rose-100 transition-all border border-rose-100 group">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-rose-500 group-hover:scale-110 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                    </svg>
+                    <span id="cart-count" class="absolute -top-1 -right-1 bg-amber-500 text-white text-[10px] w-5 h-5 flex items-center justify-center rounded-full font-bold border-2 border-white shadow-sm">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="relative hero-gradient py-16 md:py-28 px-4 overflow-hidden">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center relative z-10">
+            <div class="md:w-1/2 text-center md:text-left mb-12 md:mb-0">
+                <span class="inline-block px-4 py-1.5 bg-amber-100 text-amber-700 rounded-full text-xs font-bold uppercase tracking-wider mb-6">Freshly Baked Every Morning ✨</span>
+                <h1 class="text-5xl md:text-7xl font-extrabold text-gray-900 mb-6 leading-[1.1]">
+                    รสชาติที่ <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-rose-500 to-amber-500">ปลุกความสดใส</span>
+                </h1>
+                <p class="text-lg text-gray-500 mb-10 max-w-md mx-auto md:mx-0 leading-relaxed font-light">
+                    เราเปลี่ยนวันธรรมดาให้เป็นวันพิเศษ ด้วยขนมหวานรสชาติเข้มข้น และวัตถุดิบที่คัดสรรมาเพื่อความสุขของคุณโดยเฉพาะ
+                </p>
+                <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 justify-center md:justify-start">
+                    <a href="#menu" class="px-10 py-4 bg-rose-500 text-white rounded-2xl font-bold shadow-xl shadow-rose-200 hover:bg-rose-600 hover:-translate-y-1 transition-all">เริ่มสั่งความอร่อย</a>
+                    <a href="#about" class="px-10 py-4 bg-white text-gray-700 border border-gray-100 rounded-2xl font-bold hover:bg-gray-50 shadow-sm transition-all">ทำความรู้จักเรา</a>
+                </div>
+            </div>
+            <div class="md:w-1/2 flex justify-center relative">
+                <div class="absolute -z-10 w-64 h-64 bg-amber-200 rounded-full blur-[100px] opacity-30 animate-pulse top-0 right-0"></div>
+                <div class="absolute -z-10 w-64 h-64 bg-rose-200 rounded-full blur-[100px] opacity-30 bottom-0 left-0"></div>
+                <div class="relative w-80 h-80 md:w-[450px] md:h-[450px] group">
+                    <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&q=80&w=1089" alt="Cake Hero" class="relative z-10 w-full h-full object-cover rounded-[40px] shadow-2xl transition-transform duration-700 group-hover:scale-[1.02]">
+                    <div class="absolute -bottom-6 -right-6 bg-white p-4 rounded-3xl shadow-xl z-20 flex items-center space-x-3 border border-rose-50">
+                        <div class="bg-rose-500 p-2 rounded-xl text-white">🍰</div>
+                        <div>
+                            <p class="text-[10px] text-gray-400 font-bold uppercase">Popular Now</p>
+                            <p class="text-sm font-bold">Lush Strawberry</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Features Section -->
+    <section class="py-14 bg-white px-4">
+        <div class="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8">
+            <div class="flex flex-col items-center text-center p-6 rounded-3xl hover:bg-neutral-50 transition-colors border border-transparent hover:border-neutral-100">
+                <div class="w-14 h-14 bg-rose-50 text-rose-500 rounded-2xl flex items-center justify-center text-2xl mb-4 shadow-sm">🚚</div>
+                <h3 class="font-bold text-gray-900">ส่งด่วนใน 1 ชม.</h3>
+                <p class="text-xs text-gray-400 mt-1 uppercase font-semibold">Fast delivery</p>
+            </div>
+            <div class="flex flex-col items-center text-center p-6 rounded-3xl hover:bg-neutral-50 transition-colors border border-transparent hover:border-neutral-100">
+                <div class="w-14 h-14 bg-amber-50 text-amber-500 rounded-2xl flex items-center justify-center text-2xl mb-4 shadow-sm">🌿</div>
+                <h3 class="font-bold text-gray-900">ออร์แกนิก 100%</h3>
+                <p class="text-xs text-gray-400 mt-1 uppercase font-semibold">Premium Quality</p>
+            </div>
+            <div class="flex flex-col items-center text-center p-6 rounded-3xl hover:bg-neutral-50 transition-colors border border-transparent hover:border-neutral-100">
+                <div class="w-14 h-14 bg-rose-50 text-rose-500 rounded-2xl flex items-center justify-center text-2xl mb-4 shadow-sm">🎂</div>
+                <h3 class="font-bold text-gray-900">ดีไซน์ได้เอง</h3>
+                <p class="text-xs text-gray-400 mt-1 uppercase font-semibold">Custom Design</p>
+            </div>
+            <div class="flex flex-col items-center text-center p-6 rounded-3xl hover:bg-neutral-50 transition-colors border border-transparent hover:border-neutral-100">
+                <div class="w-14 h-14 bg-amber-50 text-amber-500 rounded-2xl flex items-center justify-center text-2xl mb-4 shadow-sm">💳</div>
+                <h3 class="font-bold text-gray-900">จ่ายสะดวก</h3>
+                <p class="text-xs text-gray-400 mt-1 uppercase font-semibold">Secure Payment</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu & Categories -->
+    <section id="menu" class="py-20 px-4 max-w-6xl mx-auto scroll-mt-20">
+        <div class="flex flex-col md:flex-row justify-between items-end mb-12">
+            <div class="text-center md:text-left">
+                <h2 class="text-4xl font-black mb-3">ค้นพบความอร่อย</h2>
+                <div class="h-1.5 w-20 bg-amber-400 rounded-full mx-auto md:mx-0"></div>
+            </div>
+            <div class="mt-8 flex space-x-3 overflow-x-auto pb-2 scrollbar-hide w-full md:w-auto">
+                <button onclick="filterMenu('all')" class="cat-btn active px-8 py-3 rounded-2xl bg-rose-500 text-white font-bold shadow-lg shadow-rose-100 whitespace-nowrap transition-all">ทั้งหมด</button>
+                <button onclick="filterMenu('cakes')" class="cat-btn px-8 py-3 rounded-2xl bg-white border border-neutral-100 text-gray-500 font-bold whitespace-nowrap hover:bg-rose-50 transition-all">เค้ก</button>
+                <button onclick="filterMenu('cupcakes')" class="cat-btn px-8 py-3 rounded-2xl bg-white border border-neutral-100 text-gray-500 font-bold whitespace-nowrap hover:bg-rose-50 transition-all">คัพเค้ก</button>
+                <button onclick="filterMenu('cookies')" class="cat-btn px-8 py-3 rounded-2xl bg-white border border-neutral-100 text-gray-500 font-bold whitespace-nowrap hover:bg-rose-50 transition-all">คุกกี้</button>
+            </div>
+        </div>
+
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+            <!-- Products injected by JS -->
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 px-4 bg-white scroll-mt-20 overflow-hidden">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-16">
+            <div class="md:w-1/2 relative order-2 md:order-1">
+                <div class="absolute -top-10 -left-10 w-40 h-40 bg-rose-100 rounded-full mix-blend-multiply filter blur-2xl opacity-70 animate-blob"></div>
+                <div class="absolute -bottom-10 -right-10 w-40 h-40 bg-amber-100 rounded-full mix-blend-multiply filter blur-2xl opacity-70 animate-blob animation-delay-2000"></div>
+                <div class="grid grid-cols-12 gap-4">
+                    <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?q=80&w=600&auto=format&fit=crop" class="col-span-8 rounded-[40px] shadow-2xl grayscale hover:grayscale-0 transition-all duration-700" alt="Kitchen">
+                    <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?q=80&w=600&auto=format&fit=crop" class="col-span-7 col-start-5 -mt-20 rounded-[40px] shadow-2xl border-[10px] border-white z-10" alt="Ingredients">
+                </div>
+            </div>
+            <div class="md:w-1/2 order-1 md:order-2">
+                <p class="text-rose-500 font-bold uppercase tracking-widest text-sm mb-4">Our Passion</p>
+                <h2 class="text-4xl font-black mb-6 leading-tight text-gray-900">เพราะขนมหวาน <br>คือ <span class="italic font-serif">ภาษาสากล</span> ของความสุข</h2>
+                <p class="text-gray-500 mb-8 leading-loose text-lg font-light">
+                    เราไม่ได้แค่ทำขนม แต่เรากำลังสร้าง "ช่วงเวลาพิเศษ" ทุกเมนูเกิดจากการทดลองและปรับปรุงจนกว่าจะเจอจุดที่สมบูรณ์แบบที่สุด เพื่อให้คุณได้สัมผัสกับความพรีเมียมในทุกคำ
+                </p>
+                <div class="space-y-5">
+                    <div class="flex items-center space-x-4 group">
+                        <div class="w-10 h-10 bg-amber-100 text-amber-600 rounded-xl flex items-center justify-center font-bold group-hover:bg-amber-500 group-hover:text-white transition-all italic">01</div>
+                        <span class="text-gray-700 font-semibold">เนยแท้คุณภาพสูงสุดนำเข้าจากยุโรป</span>
+                    </div>
+                    <div class="flex items-center space-x-4 group">
+                        <div class="w-10 h-10 bg-rose-100 text-rose-600 rounded-xl flex items-center justify-center font-bold group-hover:bg-rose-500 group-hover:text-white transition-all italic">02</div>
+                        <span class="text-gray-700 font-semibold">ช็อกโกแลตเกรดคราฟต์ รสสัมผัสลึกซึ้ง</span>
+                    </div>
+                    <div class="flex items-center space-x-4 group">
+                        <div class="w-10 h-10 bg-amber-100 text-amber-600 rounded-xl flex items-center justify-center font-bold group-hover:bg-amber-500 group-hover:text-white transition-all italic">03</div>
+                        <span class="text-gray-700 font-semibold">ปราศจากสารกันเสียและไขมันทรานส์</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="py-24 px-4 bg-neutral-50 scroll-mt-20">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-black mb-4">เสียงจากครอบครัว Sweet Delights</h2>
+                <p class="text-gray-400">ขอบคุณลูกค้าทุกท่านที่ร่วมแชร์ช่วงเวลาแสนหวานไปกับเรา</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="p-10 bg-white rounded-[40px] shadow-sm hover:shadow-xl transition-all border border-neutral-100 group">
+                    <div class="flex mb-6 text-amber-400 space-x-1">
+                        <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                    </div>
+                    <p class="text-gray-600 mb-8 leading-relaxed font-medium">"เค้กอร่อยจนต้องสั่งซ้ำ ครีมเบามากเหมือนกินปุยเมฆเลยค่ะ ชอบความใส่ใจในการแพ็กสินค้ามาอย่างดี"</p>
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-rose-500 rounded-2xl flex items-center justify-center text-white font-black text-xl shadow-lg">K</div>
+                        <div class="text-left">
+                            <p class="font-bold text-gray-900">คุณกัญญาวีร์</p>
+                            <p class="text-xs text-rose-500 font-bold uppercase tracking-tighter">Verified Reviewer</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-10 bg-white rounded-[40px] shadow-sm hover:shadow-xl transition-all border border-neutral-100 group">
+                    <div class="flex mb-6 text-amber-400 space-x-1">
+                        <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                    </div>
+                    <p class="text-gray-600 mb-8 leading-relaxed font-medium">"ปกติไม่กินหวานมาก แต่ของที่นี่ตอบโจทย์มาก รสชาติเข้มข้นแต่ไม่แสบคอ แนะนำบราวนี่เลยครับ เด็ดจริง!"</p>
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-amber-500 rounded-2xl flex items-center justify-center text-white font-black text-xl shadow-lg">M</div>
+                        <div class="text-left">
+                            <p class="font-bold text-gray-900">คุณมานพ</p>
+                            <p class="text-xs text-amber-500 font-bold uppercase tracking-tighter">Verified Reviewer</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-10 bg-white rounded-[40px] shadow-sm hover:shadow-xl transition-all border border-neutral-100 group">
+                    <div class="flex mb-6 text-amber-400 space-x-1">
+                        <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                    </div>
+                    <p class="text-gray-600 mb-8 leading-relaxed font-medium">"สั่งไปเป็นของขวัญวันเกิดเพื่อน เพื่อนกรี๊ดมาก มาการองสีสวยมาก รสชาติพรีเมียมสุดๆ ค่ะ"</p>
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-rose-500 rounded-2xl flex items-center justify-center text-white font-black text-xl shadow-lg">S</div>
+                        <div class="text-left">
+                            <p class="font-bold text-gray-900">คุณสลิลตา</p>
+                            <p class="text-xs text-rose-500 font-bold uppercase tracking-tighter">Verified Reviewer</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-sidebar" class="fixed inset-0 z-[60] hidden">
+        <div class="absolute inset-0 modal-overlay" onclick="toggleCart()"></div>
+        <div class="absolute right-0 top-0 h-full w-full md:w-[450px] bg-white shadow-2xl flex flex-col transform translate-x-full transition-transform duration-500 ease-in-out" id="cart-content">
+            <div class="p-8 border-b flex justify-between items-center bg-white">
+                <div>
+                    <h2 class="text-2xl font-black">ตะกร้าของคุณ</h2>
+                    <p id="cart-count-summary" class="text-xs text-gray-400 font-bold mt-1">0 รายการสินค้า</p>
+                </div>
+                <button onclick="toggleCart()" class="p-2 hover:bg-neutral-50 rounded-full transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            
+            <div id="cart-items" class="flex-1 overflow-y-auto p-8 custom-scrollbar bg-neutral-50/50">
+                <div class="text-center py-20 text-gray-300">
+                    <div class="text-5xl mb-4 opacity-30">🧁</div>
+                    <p class="font-bold">ยังไม่มีสินค้าในตะกร้า</p>
+                </div>
+            </div>
+
+            <div class="p-8 border-t bg-white">
+                <div class="flex justify-between items-center mb-6">
+                    <span class="text-gray-400 font-bold uppercase text-xs tracking-widest">Estimated Total</span>
+                    <span id="cart-total" class="text-3xl font-black text-rose-500 tracking-tighter">฿0.00</span>
+                </div>
+                <button onclick="openCheckout()" id="btn-checkout" class="w-full py-5 bg-rose-500 text-white rounded-[24px] font-black text-lg hover:bg-rose-600 transition-all shadow-xl shadow-rose-100 disabled:bg-neutral-200 disabled:shadow-none">
+                    ดำเนินการชำระเงิน
+                </button>
+                <p class="text-[10px] text-center text-gray-400 mt-4 uppercase font-bold tracking-widest">Secure & Fast Checkout Powered by Sweet Delights</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Detail Modal -->
+    <div id="product-modal" class="fixed inset-0 z-[70] hidden flex items-center justify-center p-4">
+        <div class="absolute inset-0 modal-overlay" onclick="closeModal()"></div>
+        <div class="bg-white rounded-[40px] max-w-5xl w-full overflow-hidden relative z-10 flex flex-col md:flex-row max-h-[90vh] shadow-[0_35px_60px_-15px_rgba(0,0,0,0.3)] border border-neutral-100">
+            <div class="md:w-1/2">
+                <img id="modal-img" src="" alt="Product" class="w-full h-full object-cover min-h-[350px]">
+            </div>
+            <div class="md:w-1/2 p-10 overflow-y-auto custom-scrollbar flex flex-col">
+                <div class="mb-auto">
+                    <div class="flex justify-between items-start mb-4">
+                        <h2 id="modal-title" class="text-4xl font-black text-gray-900 leading-tight uppercase">Product</h2>
+                        <button onclick="closeModal()" class="p-2 hover:bg-neutral-50 rounded-full transition-colors -mt-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                            </svg>
+                        </button>
+                    </div>
+                    <p id="modal-desc" class="text-gray-500 mb-8 leading-relaxed font-light text-lg">Details...</p>
+                    
+                    <div class="space-y-8">
+                        <div>
+                            <label class="block text-xs font-black text-gray-400 uppercase tracking-widest mb-4">Select Sweetness</label>
+                            <div class="flex space-x-3">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="sweetness" value="0%" class="hidden peer">
+                                    <span class="px-6 py-3 border border-neutral-100 rounded-2xl peer-checked:bg-rose-500 peer-checked:text-white font-bold transition-all block">0%</span>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="sweetness" value="50%" class="hidden peer" checked>
+                                    <span class="px-6 py-3 border border-neutral-100 rounded-2xl peer-checked:bg-rose-500 peer-checked:text-white font-bold transition-all block">50%</span>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="sweetness" value="100%" class="hidden peer">
+                                    <span class="px-6 py-3 border border-neutral-100 rounded-2xl peer-checked:bg-rose-500 peer-checked:text-white font-bold transition-all block">100%</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-black text-gray-400 uppercase tracking-widest mb-4">Special Note (Optional)</label>
+                            <input type="text" id="modal-note" placeholder="Write something on your cake..." class="w-full p-4 bg-neutral-50 border border-neutral-100 rounded-2xl focus:ring-2 focus:ring-rose-200 outline-none font-medium transition-all">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between mt-12 pt-8 border-t border-neutral-50">
+                    <div>
+                        <p class="text-[10px] text-gray-400 font-black uppercase tracking-widest">Price</p>
+                        <div class="text-4xl font-black text-gray-900 tracking-tighter">฿<span id="modal-price">0</span></div>
+                    </div>
+                    <button id="modal-add-btn" class="px-10 py-5 bg-rose-500 text-white rounded-[24px] font-black hover:bg-rose-600 transition-all shadow-xl shadow-rose-100 flex items-center space-x-3">
+                        <span>เพิ่มลงตะกร้า</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkout-modal" class="fixed inset-0 z-[80] hidden flex items-center justify-center p-4">
+        <div class="absolute inset-0 modal-overlay" onclick="closeCheckout()"></div>
+        <div class="bg-white rounded-[40px] max-w-2xl w-full p-10 relative z-10 overflow-y-auto max-h-[90vh] custom-scrollbar border border-neutral-100 shadow-2xl">
+            <h2 class="text-3xl font-black mb-8">ข้อมูลการจัดส่ง</h2>
+            <form onsubmit="confirmOrder(event)" class="space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-widest text-gray-400 mb-2">Recipient Name</label>
+                        <input type="text" required class="w-full p-4 bg-neutral-50 border border-neutral-100 rounded-2xl focus:ring-2 focus:ring-rose-200 outline-none transition-all">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-widest text-gray-400 mb-2">Phone Number</label>
+                        <input type="tel" required class="w-full p-4 bg-neutral-50 border border-neutral-100 rounded-2xl focus:ring-2 focus:ring-rose-200 outline-none transition-all">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-widest text-gray-400 mb-2">Delivery Date</label>
+                    <input type="date" id="delivery-date" required class="w-full p-4 bg-neutral-50 border border-neutral-100 rounded-2xl focus:ring-2 focus:ring-rose-200 outline-none transition-all">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-widest text-gray-400 mb-2">Address</label>
+                    <textarea rows="3" required class="w-full p-4 bg-neutral-50 border border-neutral-100 rounded-2xl focus:ring-2 focus:ring-rose-200 outline-none transition-all" placeholder="House no, Street, District..."></textarea>
+                </div>
+                
+                <div class="p-8 bg-rose-50 rounded-[32px] border border-rose-100">
+                    <h3 class="font-black text-rose-500 uppercase text-xs tracking-[0.2em] mb-4 text-center">Payment Method</h3>
+                    <div class="flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-8">
+                        <label class="flex items-center space-x-3 cursor-pointer group">
+                            <input type="radio" name="payment" checked class="accent-rose-500 w-5 h-5">
+                            <span class="font-bold group-hover:text-rose-500 transition-colors">Thai QR Payment</span>
+                        </label>
+                        <label class="flex items-center space-x-3 cursor-pointer group">
+                            <input type="radio" name="payment" class="accent-rose-500 w-5 h-5">
+                            <span class="font-bold group-hover:text-rose-500 transition-colors">Credit Card</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="flex flex-col space-y-4 pt-4">
+                    <button type="submit" class="w-full py-5 bg-rose-500 text-white rounded-[24px] font-black text-lg hover:bg-rose-600 shadow-xl shadow-rose-100 transition-all">ยืนยันการสั่งซื้อ</button>
+                    <button type="button" onclick="closeCheckout()" class="w-full py-3 text-gray-400 font-bold hover:text-gray-600 transition-colors uppercase text-xs tracking-widest">Back to Cart</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Success Feedback -->
+    <div id="success-message" class="fixed bottom-10 left-1/2 -translate-x-1/2 bg-gray-900 text-white px-10 py-5 rounded-[24px] shadow-[0_20px_40px_rgba(0,0,0,0.3)] z-[100] transform translate-y-20 opacity-0 transition-all duration-500">
+        <div class="flex items-center space-x-4">
+            <div class="w-8 h-8 bg-amber-400 rounded-full flex items-center justify-center text-gray-900">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+            </div>
+            <span class="font-bold tracking-tight">เพิ่มลงตะกร้าเรียบร้อย!</span>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-24 px-4 overflow-hidden relative">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-rose-500 rounded-full blur-[150px] opacity-10 -translate-y-1/2 translate-x-1/2"></div>
+        <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-16 relative z-10">
+            <div class="col-span-1 md:col-span-2">
+                <div class="flex items-center space-x-3 mb-8">
+                    <div class="bg-rose-500 p-2.5 rounded-2xl text-white shadow-lg shadow-rose-900/40">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2.25V5.25m0 0l-3-3m3 3l3-3" />
+                        </svg>
+                    </div>
+                    <span class="text-3xl font-black">Sweet <span class="text-rose-500 italic">Delights</span></span>
+                </div>
+                <p class="text-gray-400 max-w-sm mb-10 leading-loose">
+                    เราเชื่อว่าขนมที่อร่อยคือหัวใจของความสุขทุกมื้อ เปิดให้บริการทุกวัน ตั้งแต่ 9:00 ถึง 20:00 น.
+                </p>
+                <div class="flex space-x-4">
+                    <a href="#" class="w-12 h-12 bg-gray-800 rounded-2xl hover:bg-rose-500 transition-all flex items-center justify-center font-bold">IG</a>
+                    <a href="#" class="w-12 h-12 bg-gray-800 rounded-2xl hover:bg-rose-500 transition-all flex items-center justify-center font-bold">FB</a>
+                    <a href="#" class="w-12 h-12 bg-gray-800 rounded-2xl hover:bg-rose-500 transition-all flex items-center justify-center font-bold">LN</a>
+                </div>
+            </div>
+            <div>
+                <h3 class="font-black text-xs uppercase tracking-[0.25em] mb-8 text-rose-500">Explore</h3>
+                <ul class="space-y-4 text-gray-400 font-bold">
+                    <li><a href="#menu" class="hover:text-white transition-colors">เมนูขนม</a></li>
+                    <li><a href="#about" class="hover:text-white transition-colors">เกี่ยวกับเรา</a></li>
+                    <li><a href="#reviews" class="hover:text-white transition-colors">รีวิวจากลูกค้า</a></li>
+                    <li><a href="#" onclick="event.preventDefault(); toggleCart();" class="hover:text-white transition-colors">ตะกร้าของคุณ</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="font-black text-xs uppercase tracking-[0.25em] mb-8 text-amber-500">Say Hello</h3>
+                <p class="text-gray-400 mb-2 font-medium">123 ถนนเพชรบุรี, กรุงเทพมหานคร</p>
+                <p class="text-white font-black text-xl mb-6">02-123-4567</p>
+                <p class="text-gray-400 italic">hello@sweetdelights.com</p>
+            </div>
+        </div>
+        <div class="max-w-6xl mx-auto border-t border-gray-800 mt-20 pt-10 flex flex-col md:flex-row justify-between items-center text-gray-500 text-[10px] font-black uppercase tracking-widest">
+            <span>&copy; 2024 Sweet Delights Co., Ltd.</span>
+            <div class="flex space-x-6 mt-4 md:mt-0">
+                <a href="#" class="hover:text-white">Privacy Policy</a>
+                <a href="#" class="hover:text-white">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const products = [
+            { id: 1, name: "Strawberry Lush Cake", price: 150, category: "cakes", image: "https://images.unsplash.com/photo-1565958011703-44f9829ba187?q=80&w=600&auto=format&fit=crop", desc: "เค้กสตรอว์เบอร์รี่สด ครีมสดแท้นำเข้าจากยุโรป รสชาติเปรี้ยวหวานลงตัว" },
+            { id: 2, name: "Double Choc Brownie", price: 85, category: "cookies", image: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?q=80&w=600&auto=format&fit=crop", desc: "บราวนี่ดาร์กช็อกโกแลตเข้มข้น เนื้อสัมผัสแบบ Fudgy ที่คุณจะหลงรัก" },
+            { id: 3, name: "Matcha Macarons", price: 220, category: "cookies", image: "https://images.unsplash.com/photo-1569864358642-9d16197022c3?q=80&w=600&auto=format&fit=crop", desc: "มาการองมัทฉะแท้เกรดพิธีการ หอมกลิ่นชาเขียวทุกคำที่กัด" },
+            { id: 4, name: "Berry Cupcake", price: 95, category: "cupcakes", image: "https://images.unsplash.com/photo-1519869325930-281384150729?q=80&w=600&auto=format&fit=crop", desc: "คัพเค้กเบอร์รี่รวม ครีมชีสนุ่มเบาหอมมัน" },
+            { id: 5, name: "Blueberry Cheesecake", price: 135, category: "cakes", image: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?q=80&w=600&auto=format&fit=crop", desc: "นิวยอร์กชีสเค้กแท้ๆ ราซอซบลูเบอร์รี่โฮมเมด" },
+            { id: 6, name: "Vanilla Cloud Cupcake", price: 85, category: "cupcakes", image: "https://images.unsplash.com/photo-1576618148400-f54bed99fcfd?q=80&w=600&auto=format&fit=crop", desc: "วานิลลามาดากัสการ์ หอมนวลละมุนเหมือนกินก้อนเมฆ" },
+            { id: 7, name: "Choco Chip Soft Cookie", price: 45, category: "cookies", image: "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?q=80&w=600&auto=format&fit=crop", desc: "ซอฟต์คุกกี้ที่ละลายในปาก พร้อมช็อกโกแลตชิพจัดเต็ม" },
+            { id: 8, name: "Rainbow Layer Cake", price: 165, category: "cakes", image: "https://images.unsplash.com/photo-1557925923-33b27f891f88?q=80&w=600&auto=format&fit=crop", desc: "เค้กสายรุ้งสุดคลาสสิก ความสวยงามที่มาพร้อมรสสัมผัสพรีเมียม" }
+        ];
+
+        let cart = [];
+
+        window.onload = () => {
+            renderProducts(products);
+            setupDeliveryDate();
+        };
+
+        function renderProducts(items) {
+            const grid = document.getElementById('product-grid');
+            grid.innerHTML = items.map(product => `
+                <div class="bg-white rounded-[32px] overflow-hidden border border-neutral-100 hover:shadow-2xl hover:shadow-rose-100 transition-all group duration-500">
+                    <div class="relative overflow-hidden cursor-pointer" onclick="openModal(${product.id})">
+                        <img src="${product.image}" alt="${product.name}" class="w-full h-72 object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+                            <span class="bg-white text-gray-900 px-5 py-2.5 rounded-2xl font-black text-xs uppercase tracking-widest shadow-lg">Quick View</span>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-black text-xl text-gray-900 uppercase tracking-tight">${product.name}</h3>
+                        </div>
+                        <p class="text-gray-400 text-sm mb-6 line-clamp-2 leading-relaxed font-medium">${product.desc}</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-black text-gray-900 tracking-tighter">฿${product.price}</span>
+                            <button onclick="addToCart(${product.id})" class="p-4 bg-neutral-900 text-white rounded-2xl hover:bg-rose-500 transition-all shadow-lg hover:shadow-rose-200 active:scale-95">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterMenu(cat) {
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                btn.classList.remove('bg-rose-500', 'text-white', 'active', 'shadow-lg', 'shadow-rose-100');
+                btn.classList.add('bg-white', 'border', 'border-neutral-100', 'text-gray-500');
+            });
+            
+            const activeBtn = Array.from(document.querySelectorAll('.cat-btn')).find(btn => {
+                const text = btn.textContent;
+                return (cat === 'all' && text === 'ทั้งหมด') || 
+                       (cat === 'cakes' && text === 'เค้ก') || 
+                       (cat === 'cupcakes' && text === 'คัพเค้ก') || 
+                       (cat === 'cookies' && text === 'คุกกี้');
+            });
+
+            if (activeBtn) {
+                activeBtn.classList.remove('bg-white', 'border', 'border-neutral-100', 'text-gray-500');
+                activeBtn.classList.add('bg-rose-500', 'text-white', 'active', 'shadow-lg', 'shadow-rose-100');
+            }
+
+            if(cat === 'all') {
+                renderProducts(products);
+            } else {
+                renderProducts(products.filter(p => p.category === cat));
+            }
+        }
+
+        function toggleCart() {
+            const sidebar = document.getElementById('cart-sidebar');
+            const content = document.getElementById('cart-content');
+            if(sidebar.classList.contains('hidden')) {
+                sidebar.classList.remove('hidden');
+                setTimeout(() => content.classList.remove('translate-x-full'), 10);
+            } else {
+                content.classList.add('translate-x-full');
+                setTimeout(() => sidebar.classList.add('hidden'), 500);
+            }
+        }
+
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            const existing = cart.find(item => item.id === id);
+            
+            if(existing) {
+                existing.qty++;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+            
+            updateCartUI();
+            showSuccess();
+            
+            const btn = document.getElementById('cart-count');
+            btn.classList.add('cart-animate');
+            setTimeout(() => btn.classList.remove('cart-animate'), 500);
+        }
+
+        function updateCartUI() {
+            const count = document.getElementById('cart-count');
+            const countSummary = document.getElementById('cart-count-summary');
+            const total = document.getElementById('cart-total');
+            const list = document.getElementById('cart-items');
+            const btnCheckout = document.getElementById('btn-checkout');
+
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            count.innerText = totalItems;
+            countSummary.innerText = `${totalItems} รายการสินค้า`;
+            total.innerText = `฿${totalPrice.toLocaleString()}`;
+            btnCheckout.disabled = cart.length === 0;
+
+            if(cart.length === 0) {
+                list.innerHTML = `
+                    <div class="text-center py-20 text-gray-300">
+                        <div class="text-5xl mb-4 opacity-30">🧁</div>
+                        <p class="font-bold uppercase text-xs tracking-widest">Your cart is empty</p>
+                    </div>`;
+                return;
+            }
+
+            list.innerHTML = cart.map(item => `
+                <div class="flex items-center space-x-5 mb-8 bg-white p-4 rounded-3xl border border-neutral-100 shadow-sm group">
+                    <img src="${item.image}" class="w-20 h-20 rounded-2xl object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="flex-1">
+                        <h4 class="font-black text-sm uppercase text-gray-900 tracking-tight">${item.name}</h4>
+                        <p class="text-rose-500 font-black text-lg">฿${item.price}</p>
+                    </div>
+                    <div class="flex items-center bg-neutral-50 rounded-xl p-1.5 space-x-3 border border-neutral-100">
+                        <button onclick="changeQty(${item.id}, -1)" class="w-8 h-8 rounded-lg flex items-center justify-center hover:bg-white transition-all text-gray-400 font-black">-</button>
+                        <span class="text-xs font-black w-3 text-center">${item.qty}</span>
+                        <button onclick="changeQty(${item.id}, 1)" class="w-8 h-8 rounded-lg flex items-center justify-center hover:bg-white transition-all text-gray-400 font-black">+</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function changeQty(id, delta) {
+            const index = cart.findIndex(i => i.id === id);
+            cart[index].qty += delta;
+            if(cart[index].qty < 1) cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function openModal(id) {
+            const product = products.find(p => p.id === id);
+            document.getElementById('modal-img').src = product.image;
+            document.getElementById('modal-title').innerText = product.name;
+            document.getElementById('modal-desc').innerText = product.desc;
+            document.getElementById('modal-price').innerText = product.price;
+            document.getElementById('modal-note').value = "";
+            
+            document.getElementById('modal-add-btn').onclick = () => {
+                addToCart(id);
+                closeModal();
+            };
+
+            document.getElementById('product-modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('product-modal').classList.add('hidden');
+        }
+
+        function openCheckout() {
+            toggleCart();
+            document.getElementById('checkout-modal').classList.remove('hidden');
+        }
+
+        function closeCheckout() {
+            document.getElementById('checkout-modal').classList.add('hidden');
+        }
+
+        function setupDeliveryDate() {
+            const today = new Date();
+            today.setDate(today.getDate() + 1);
+            const dateStr = today.toISOString().split('T')[0];
+            document.getElementById('delivery-date').min = dateStr;
+            document.getElementById('delivery-date').value = dateStr;
+        }
+
+        function showSuccess() {
+            const msg = document.getElementById('success-message');
+            msg.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                msg.classList.add('translate-y-20', 'opacity-0');
+            }, 2000);
+        }
+
+        function confirmOrder(e) {
+            e.preventDefault();
+            document.body.innerHTML = `
+                <div class="min-h-screen flex items-center justify-center bg-[#fafafa] px-4 font-['Anuphan'] overflow-hidden relative">
+                    <div class="absolute -top-40 -left-40 w-96 h-96 bg-rose-500/10 rounded-full blur-[100px]"></div>
+                    <div class="absolute -bottom-40 -right-40 w-96 h-96 bg-amber-500/10 rounded-full blur-[100px]"></div>
+                    <div class="bg-white p-16 rounded-[60px] shadow-2xl max-w-xl w-full text-center relative z-10 border border-neutral-100">
+                        <div class="text-[120px] mb-10 animate-bounce">📦</div>
+                        <h1 class="text-5xl font-black mb-6 uppercase tracking-tighter">Order Confirmed</h1>
+                        <p class="text-gray-500 mb-10 leading-relaxed text-lg font-light">เราได้รับคำสั่งซื้อของคุณแล้ว ขอบคุณที่ให้ Sweet Delights ดูแลช่วงเวลาแสนหวานของคุณ!</p>
+                        <div class="bg-neutral-50 p-6 rounded-[32px] border border-neutral-100 mb-12">
+                            <p class="text-[10px] text-gray-400 font-black uppercase tracking-[0.3em] mb-1">Order Number</p>
+                            <p class="text-2xl font-black text-rose-500">#SD-${Math.floor(100000 + Math.random() * 900000)}</p>
+                        </div>
+                        <button onclick="location.reload()" class="w-full py-5 bg-gray-900 text-white rounded-[24px] font-black text-lg hover:bg-rose-500 transition-all shadow-xl shadow-neutral-200">
+                            กลับไปหน้าแรก
+                        </button>
+                    </div>
+                </div>
+            `;
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
